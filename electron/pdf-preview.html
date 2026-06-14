@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF Preview</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background: #0a0a0a;
+        color: #fafafa;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 14px;
+        border-bottom: 1px solid #262626;
+        background: #111;
+      }
+      .title {
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .actions { display: flex; gap: 8px; flex-shrink: 0; }
+      button {
+        border: 1px solid #404040;
+        background: transparent;
+        color: #fafafa;
+        padding: 6px 12px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #fafafa;
+        color: #0a0a0a;
+        border-color: #fafafa;
+      }
+      iframe {
+        flex: 1;
+        width: 100%;
+        border: 0;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="title" id="title">PDF Preview</div>
+      <div class="actions">
+        <button id="save">Save as</button>
+        <button id="print">Print</button>
+        <button id="silent-print">Silent print</button>
+        <button class="primary" id="close">Close</button>
+      </div>
+    </header>
+    <iframe id="viewer" title="PDF document"></iframe>
+    <script>
+      const params = new URLSearchParams(window.location.search)
+      const file = params.get('file')
+      const name = params.get('name') || 'document.pdf'
+      document.getElementById('title').textContent = name
+      document.getElementById('viewer').src = file
+
+      document.getElementById('save').addEventListener('click', () => {
+        window.pdfPreview.saveAs(name)
+      })
+      document.getElementById('print').addEventListener('click', () => {
+        window.pdfPreview.print(false)
+      })
+      document.getElementById('silent-print').addEventListener('click', () => {
+        window.pdfPreview.print(true)
+      })
+      document.getElementById('close').addEventListener('click', () => {
+        window.close()
+      })
+    </script>
+  </body>
+</html>
